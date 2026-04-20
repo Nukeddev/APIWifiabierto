@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zonas WiFi Gratuitas — Atlántico</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-icon">📡</div>
+        <div>
+          <h1>Zonas WiFi Gratuitas</h1>
+          <p>Atlántico, Colombia · Datos Abiertos</p>
+        </div>
+      </div>
+      <div class="header-stats" id="headerStats">
+        <div class="hstat"><span id="hTotal">—</span><small>Zonas</small></div>
+        <div class="hstat"><span id="hVeredas">—</span><small>Veredas</small></div>
+        <div class="hstat"><span id="hAPs">—</span><small>Access Points</small></div>
+        <div class="hstat"><span id="hUsuarios">—</span><small>Cap. usuarios</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar zona, municipio, dirección..."/>
+      </div>
+      <select id="veredaFilter">
+        <option value="">Todos los municipios</option>
+      </select>
+      <select id="velocidadFilter">
+        <option value="">Todas las subregiones</option>
+      </select>
+      <div class="view-switcher">
+        <button class="vsw active" id="btnMapa" onclick="switchView('mapa')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3,6 9,3 15,6 21,3 21,18 15,21 9,18 3,21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          Mapa
+        </button>
+        <button class="vsw" id="btnLista" onclick="switchView('lista')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Lista
+        </button>
+      </div>
+      <div class="results-count" id="resultsCount">Cargando...</div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <main class="main-layout" id="mainLayout">
+
+    <!-- MAP VIEW -->
+    <div class="map-panel" id="mapPanel">
+      <div id="map"></div>
+    </div>
+
+    <!-- CARDS PANEL -->
+    <div class="cards-panel" id="cardsPanel">
+      <div class="loading-state" id="loadingState">
+        <div class="spinner"></div>
+        <p>Consultando API del gobierno...</p>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+      <div class="no-results" id="noResults" style="display:none">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <p>Sin resultados para tu búsqueda</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
